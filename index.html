@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You Kaigit ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #ffccff);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            color: #ff3366;
+            height: 100vh;
+            user-select: none;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        #message {
+            font-size: 2em;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 2em;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            50% { transform: translateY(-100px) rotate(45deg); opacity: 0.5; }
+            100% { transform: translateY(0) rotate(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body onclick="showMessage()">
+
+    <h1>Hi John KhimShin Salazar - Arocha! 💖</h1>
+    <div id="message">Click anywhere for a surprise! ✨</div>
+
+    <script>
+        const messages = [
+            "You're the best thing that ever happened to me. 💕",
+            "I love your smile so much! 😊",
+            "You make my heart so happy! ❤️",
+            "I'm so lucky to have you. 🍀",
+            "You're my favorite person. Always. 🌟",
+            "I can't wait to see you again! 🥰",
+            "You're my sunshine on a cloudy day. ☀️",
+            "Just thinking about you makes me smile! 😘",
+            "I’m proud of you every single day! 🎉",
+            "You're my safe place. 🏡💖"
+        ];
+
+        function showMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerText = messages[randomIndex];
+            messageDiv.style.animation = 'none'; // Reset animation
+            void messageDiv.offsetWidth;         // Trigger reflow
+            messageDiv.style.animation = 'fadeIn 1s ease'; // Re-apply animation
+
+            // Create heart element
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            
+            // Random position for the heart
+            const xPos = Math.random() * window.innerWidth;
+            const yPos = Math.random() * window.innerHeight;
+
+            heart.style.left = `${xPos}px`;
+            heart.style.top = `${yPos}px`;
+
+            document.body.appendChild(heart);
+
+            // Remove heart after animation ends
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
+
